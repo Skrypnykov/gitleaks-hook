@@ -14,7 +14,7 @@
 Перейдіть у кореневу директорію вашого Git-репозиторію та виконайте команду:
 
 ```sh
-curl -sSfL https://githubusercontent.com | sh
+curl -sSfL https://raw.githubusercontent.com/Skrypnykov/git-gitleaks-hook/main/install.sh | sh
 ```
 
 Скрипт завантажить `pre-commit` у папку `.git/hooks/`, надасть йому права на виконання та активує перевірку через `git config`.
