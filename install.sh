@@ -5,13 +5,10 @@ if [ ! -d ".git" ]; then
     exit 1
 fi
 
-HOOK_PATH=".git/hooks/pre-commit"
-RAW_URL="https://raw.githubusercontent.com/Skrypnykov/gitleaks-hook/main/hooks/pre-commit"
-
 mkdir -p .git/hooks
-curl -sSfL "$RAW_URL" -o "$HOOK_PATH" || { echo "Error: failed to download hook."; exit 1; }
+curl -sSfL "https://raw.githubusercontent.com/Skrypnykov/git-gitleaks-hook/refs/heads/main/hooks/pre-commit" -o .git/hooks/pre-commit || { echo "Error: failed to download hook."; exit 1; }
 
-chmod +x "$HOOK_PATH"
+chmod +x .git/hooks/pre-commit
 git config hooks.enable true
 
 echo "Success: pre-commit hook installed and enabled."
