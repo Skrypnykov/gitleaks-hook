@@ -48,7 +48,7 @@ curl -sSfL https://raw.githubusercontent.com/Skrypnykov/gitleaks-hook/main/insta
 
 1. **Створіть файл із тестовим токеном Telegram-бота:**
    ```sh
-   echo 'BOT_TOKEN="7123456789:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw"' > .env
+   echo 'TELEGRAM_BOT_TOKEN="7184920461:AAFm9xK2pL8vQ4wR7zN1bC6mY3jH5gD0sE9"' > .env
    ```
 
 2. **Додайте файл до індексу та спробуйте зробити коміт:**
@@ -61,9 +61,10 @@ curl -sSfL https://raw.githubusercontent.com/Skrypnykov/gitleaks-hook/main/insta
    Під час першого запуску скрипт автоматично завантажить `gitleaks` у `.git/hooks/gitleaks-bin` (якщо він не встановлений глобально), просканує зміни, виявить витік (`telegram-bot-api-token`) та **відхилить коміт**:
    ```text
    running gitleaks
-   Finding:     BOT_TOKEN="7123456789:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw"
-   Secret:      7123456789:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw
+   Finding:     TELEGRAM_BOT_TOKEN="7184920461:AAFm9xK2pL8vQ4wR7zN1bC6mY3jH5gD0sE9"
+   Secret:      7184920461:AAFm9xK2pL8vQ4wR7zN1bC6mY3jH5gD0sE9
    RuleID:      telegram-bot-api-token
+   Entropy:     4.909113
    ...
    Error: secrets detected!
    Please remove secrets before committing.
